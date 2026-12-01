@@ -9,6 +9,10 @@ section.dark h2 { color: #f0b84a; } .k { color: #a8321f; font-weight: 700; }
 ul { margin: 0; padding-left: 26px; } li { margin: 8px 0; }
 .foot { position: absolute; bottom: 26px; left: 72px; font-size: 16px; color: #6b7480; }
 table { border-collapse: collapse; width: 100%; font-size: 20px; } td, th { border-bottom: 1px solid #c9d0c6; padding: 8px 6px; text-align: left; vertical-align: top; }
+.shot { display: grid; grid-template-columns: 820px 1fr; gap: 28px; align-items: start; }
+.shot img { width: 820px; max-height: 560px; object-fit: cover; object-position: top; border: 1.5px solid #c9d0c6; border-radius: 10px; display: block; }
+.shot p { margin: 0 0 12px; font-size: 20px; }
+.tag { display: inline-block; background: #2d4b9a; color: #fff; font-size: 15px; padding: 2px 10px; border-radius: 99px; margin-bottom: 10px; }
 </style></head><body>
 <section class="dark"><h1>Bol Ke Bharo · बोल के भरो</h1>
 <p style="font-size:30px">Speak it. It's filled. A voice co-pilot for the people who fill India's government forms for others.</p>
@@ -36,6 +40,10 @@ table { border-collapse: collapse; width: 100%; font-size: 20px; } td, th { bord
 <li><b>Last mile:</b> the portal is filled in English spelling; a person always does the captcha, OTP and submit. The citizen gets a printed or WhatsApp slip in her language.</li>
 <li><b>Privacy:</b> no audio stored, Aadhaar kept as last 4 digits, OTPs never captured, sessions deleted after 30 minutes.</li></ul></section>
 
+<section><h2>See it working: the rejection guard</h2><div class="shot"><img src="img/mismatch.png"><div><span class="tag">Real app screen</span><p>The citizen says her Aadhaar name is <b>रामवती</b>; the passbook says <b>राम वती</b>.</p><p>The app flags <span class='k'>Name mismatch detected</span>, shows both portal spellings (Ramvati vs Ram Vati) and asks aloud which is right.</p><p>She answers “रामवती सही है” and it is fixed by voice at the counter, instead of a rejection weeks later.</p><p>Captions show every line in Hindi with an English gloss.</p></div></div></section>
+<section><h2>See it working: the portal, filled</h2><div class="shot"><img src="img/portal.png"><div><span class="tag">Practice portal</span><p>After the citizen's spoken “हाँ”, the confirmed answers are typed into the portal in the English spelling it expects.</p><p>Captcha, OTP and Submit are never touched: the operator checks and submits.</p><p>Open rejection risks are shown before submitting. A Chrome extension does the same on a real portal tab.</p></div></div></section>
+<section><h2>See it working: the citizen's slip</h2><div class="shot"><img src="img/slip.png"><div><span class="tag">Printable / WhatsApp</span><p>A one-page slip in her language: every answer, the portal spelling, Aadhaar masked to the last 4 digits.</p><p>It records when she said “हाँ” and her exact words, with signature or thumbprint lines.</p><p>It can be printed or sent to her WhatsApp. For the first time she knows what was filed in her name.</p></div></div></section>
+<section><h2>See it working: Tamil</h2><div class="shot"><img src="img/tamil.png"><div><span class="tag">Same app, தமிழ்</span><p>One tap switches questions, read-back, voice commands and buttons to Tamil.</p><p>Tamil names get English portal spellings: முருகன் → Murugan, செல்வி → Selvi.</p><p>A new language or form is a data file, not new code: the widow pension form and Tamil were both added this way.</p></div></div></section>
 <section><h2>What it depends on</h2>
 <ul><li><b>Speech:</b> the browser's speech recognition and voices (Chrome, hi-IN and ta-IN). Next: Sarvam or Bhashini for better dialect accuracy.</li>
 <li><b>Understanding answers:</b> an offline word-list engine that needs no key, with Gemini or Claude for free-form speech; any API failure falls back to offline.</li>
