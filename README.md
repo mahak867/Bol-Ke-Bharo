@@ -68,6 +68,16 @@ python -m eval.run_eval
 
 ## Run
 
+**One command (Docker):**
+
+```bash
+docker compose up
+```
+
+Then open http://localhost:8000 in Chrome. No keys needed.
+
+**Without Docker:**
+
 ```bash
 pip install -r requirements.txt
 export ANTHROPIC_API_KEY=...        # optional; without it the offline rule extractor is used

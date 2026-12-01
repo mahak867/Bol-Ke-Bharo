@@ -1,0 +1,58 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Bol Ke Bharo pitch</title>
+<style>
+@page { size: 1280px 720px; margin: 0; }
+body { margin: 0; font: 22px/1.45 "Noto Sans", "Noto Sans Devanagari", sans-serif; color: #1c2533; }
+section { width: 1280px; height: 720px; box-sizing: border-box; padding: 56px 72px; page-break-after: always; background: #eef1ec; position: relative; }
+section.dark { background: #1c2533; color: #eef1ec; }
+h1 { font-size: 54px; margin: 0 0 18px; } h2 { font-size: 38px; margin: 0 0 20px; color: #2d4b9a; }
+section.dark h2 { color: #f0b84a; } .k { color: #a8321f; font-weight: 700; }
+ul { margin: 0; padding-left: 26px; } li { margin: 8px 0; }
+.foot { position: absolute; bottom: 26px; left: 72px; font-size: 16px; color: #6b7480; }
+table { border-collapse: collapse; width: 100%; font-size: 20px; } td, th { border-bottom: 1px solid #c9d0c6; padding: 8px 6px; text-align: left; vertical-align: top; }
+</style></head><body>
+<section class="dark"><h1>Bol Ke Bharo · बोल के भरो</h1>
+<p style="font-size:30px">Speak it. It's filled. A voice co-pilot for the people who fill India's government forms for others.</p>
+<p>The operator and the citizen just talk, in Hindi, Hinglish or Tamil. The form fills itself, rejection risks are caught at the counter, everything is read back for a spoken “हाँ”, and the portal is filled for the operator to submit.</p>
+<p>Live: bol-ke-bharo.vercel.app · Code: github.com/mahak867/Bol-Ke-Bharo</p>
+<div class="foot">Team: Mahak Fahad, Roshini · Chennai Institute of Technology · India Runs on Voice, Round 2</div></section>
+
+<section><h2>The problem</h2>
+<ul><li>About 3 crore people receive central pensions under NSAP (about 2.2 crore old-age pensioners; Lok Sabha reply, Nov 2025). Many cannot fill an online form themselves.</li>
+<li>They depend on intermediaries: about 5.67 lakh Common Service Centres (MeitY, Oct 2025), bank mitras and ASHA workers.</li>
+<li>The citizen explains in Hindi or a dialect; the operator translates in their head and types into an English portal. Nobody reads the form back to her.</li>
+<li>One spelling mismatch, such as <span class="k">“Ramvati” on Aadhaar and “Ram Wati” on the passbook</span>, and the application is rejected weeks later. CAG found 4,713 Bihar NSAP cases where the beneficiary name did not match the bank account.</li>
+<li>She returns again and again, losing wages and bus fare. The operator, paid per form, loses income too.</li></ul></section>
+
+<section><h2>Our users</h2>
+<table><tr><th>User</th><th>Who</th><th>What they need</th></tr>
+<tr><td>Operator (buyer)</td><td>CSC operators, bank mitras, ASHA workers; read Hindi and some English</td><td>Faster forms, fewer rejections, more citizens served per day</td></tr>
+<tr><td>Citizen</td><td>Elderly people, widows, people with disabilities; often cannot read the portal</td><td>One visit instead of several; to know exactly what was filed in her name</td></tr>
+<tr><td>Welfare department</td><td>District social welfare offices</td><td>Fewer incorrect applications to check and appeal</td></tr></table></section>
+
+<section><h2>The product, voice first</h2>
+<ul><li><b>Hands-free conversation:</b> after every question it listens by itself; silence gets a retry, then a re-ask. Voice commands: “दोबारा” (repeat), “रुको” (pause), “गाँव बदलो” (change one answer).</li>
+<li><b>Rejection guard:</b> catches name mismatches across scripts (रामवती = Ramvati, but Ramvati ≠ Ram Wati), age below 60 and missing documents, and asks the citizen to resolve them by voice.</li>
+<li><b>Spoken read-back and consent:</b> every answer read back digit by digit; nothing is exported without her “हाँ”.</li>
+<li><b>Last mile:</b> the portal is filled in English spelling; a person always does the captcha, OTP and submit. The citizen gets a printed or WhatsApp slip in her language.</li>
+<li><b>Privacy:</b> no audio stored, Aadhaar kept as last 4 digits, OTPs never captured, sessions deleted after 30 minutes.</li></ul></section>
+
+<section><h2>What it depends on</h2>
+<ul><li><b>Speech:</b> the browser's speech recognition and voices (Chrome, hi-IN and ta-IN). Next: Sarvam or Bhashini for better dialect accuracy.</li>
+<li><b>Understanding answers:</b> an offline word-list engine that needs no key, with Gemini or Claude for free-form speech; any API failure falls back to offline.</li>
+<li><b>Forms:</b> each scheme is one JSON file (old-age and widow pension today); each portal needs a field map for the autofill extension.</li>
+<li><b>People:</b> existing CSC operators; no new behaviour is asked of citizens.</li>
+<li><b>Honest status:</b> on scripted test conversations the offline engine fills 100% of fields; on chatty held-out wording, 42%, which is why free speech goes to an AI model. Nothing reaches the portal without the citizen's spoken confirmation.</li></ul></section>
+
+<section><h2>Launch plan</h2>
+<table><tr><th>When</th><th>Step</th><th>We measure</th></tr>
+<tr><td>Month 1</td><td>Pilot with 2–3 CSC operators in one district, old-age pension only, Hindi</td><td>Minutes per form (stopwatch, before vs after), rejections, repeat visits</td></tr>
+<tr><td>Month 2–3</td><td>Add widow and disability pensions; Tamil pilot in Tamil Nadu; Sarvam speech</td><td>Field accuracy on consented recordings; operator retention</td></tr>
+<tr><td>Month 4–6</td><td>Scholarships, ration cards; portal maps per state; Android app</td><td>Forms per operator per day; willingness to pay</td></tr>
+<tr><td>Then</td><td>Sell to operators (small monthly fee) and to CSC networks; offer to state welfare departments</td><td>Revenue per operator; rejection rate per district</td></tr></table>
+<p>Main risk: speech recognition is weakest for elderly dialect speakers in noisy rooms. Mitigation: confidence checks, spoken read-back, the operator can correct any field.</p></section>
+
+<section class="dark"><h2>Built with voice</h2>
+<p>We used Wispr Flow as our keyboard while building, and it showed us what goes wrong with real speech: names spelled differently, numbers as words, filler words. Bol Ke Bharo is built to handle exactly those.</p>
+<p style="font-size:30px;margin-top:40px">Wispr made the keyboard optional for knowledge workers. Bol Ke Bharo makes it optional for the people who fill India's forms for everyone else.</p>
+<div class="foot">bol-ke-bharo.vercel.app · github.com/mahak867/Bol-Ke-Bharo</div></section>
+</body></html>
