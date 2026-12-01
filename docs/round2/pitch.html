@@ -31,7 +31,8 @@ table { border-collapse: collapse; width: 100%; font-size: 20px; } td, th { bord
 <table><tr><th>User</th><th>Who</th><th>What they need</th></tr>
 <tr><td>Operator (buyer)</td><td>CSC operators, bank mitras, ASHA workers; read Hindi and some English</td><td>Faster forms, fewer rejections, more citizens served per day</td></tr>
 <tr><td>Citizen</td><td>Elderly people, widows, people with disabilities; often cannot read the portal</td><td>One visit instead of several; to know exactly what was filed in her name</td></tr>
-<tr><td>Welfare department</td><td>District social welfare offices</td><td>Fewer incorrect applications to check and appeal</td></tr></table></section>
+<tr><td>Welfare department</td><td>District social welfare offices</td><td>Fewer incorrect applications to check and appeal</td></tr></table>
+<p style="margin-top:22px"><b>How many:</b> about 5.67 lakh CSC operators (MeitY, Oct 2025) plus bank mitras and ASHA workers are potential paying users. They serve the about 3 crore people on central pensions (NSAP) and the many more who apply for scholarships, ration cards and other schemes through the same counters. Our first market: one district's CSCs, then a state.</p></section>
 
 <section><h2>The product, voice first</h2>
 <ul><li><b>Hands-free conversation:</b> after every question it listens by itself; silence gets a retry, then a re-ask. Voice commands: “दोबारा” (repeat), “रुको” (pause), “गाँव बदलो” (change one answer).</li>
@@ -49,6 +50,7 @@ table { border-collapse: collapse; width: 100%; font-size: 20px; } td, th { bord
 <li><b>Understanding answers:</b> an offline word-list engine that needs no key, with Gemini or Claude for free-form speech; any API failure falls back to offline.</li>
 <li><b>Forms:</b> each scheme is one JSON file (old-age and widow pension today); each portal needs a field map for the autofill extension.</li>
 <li><b>People:</b> existing CSC operators; no new behaviour is asked of citizens.</li>
+<li><b>If a service gets costly or stops working:</b> the app keeps working. Any AI failure falls back to the offline engine for that turn; the offline engine needs no key and costs nothing. Speech runs in the browser at no cost to us; Sarvam or Bhashini are drop-in alternatives. Forms and languages are data files, so no vendor holds them.</li>
 <li><b>Honest status:</b> on scripted test conversations the offline engine fills 100% of fields; on chatty held-out wording, 42%, which is why free speech goes to an AI model. Nothing reaches the portal without the citizen's spoken confirmation.</li></ul></section>
 
 <section><h2>Launch plan</h2>
